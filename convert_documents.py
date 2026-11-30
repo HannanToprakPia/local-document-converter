@@ -137,7 +137,11 @@ def load_models():
     print("[INIT] Loading local OCR models...", flush=True)
     
     ocr_engine = RapidOCR(
-        
+        params={
+            "Det.model_path": find_ocr_model("det"),
+            "Cls.model_path": find_ocr_model("cls"),
+            "Rec.model_path": find_ocr_model("rec"),
+        }
     )
     
     print("[INIT] Loading image classifier...", flush=True)
@@ -863,7 +867,7 @@ def file_hash(path):
 
 
 def main():
-    global DIAGRAMS, INPUT_DIR, OUTPUT_DIR, STATE_DIR, CACHE_DIR, MODELS, CLASSIFIER_PATH, STATE, STATE_PATH, CPU_THREADS, LLAMA_EXE, TADPOLE_MODEL, TADPOLE_PROJECTOR, CONFIG_KEY
+    global DIAGRAMS, INPUT_DIR, OUTPUT_DIR, STATE_DIR, CACHE_DIR, MODELS, CLASSIFIER_PATH, STATE, STATE_PATH, CPU_THREADS, LLAMA_EXE, TADPOLE_MODEL, TADPOLE_PROJECTOR, CONFIG_KEY,OCR_PATH
     parser=argparse.ArgumentParser()
     parser.add_argument("--input", type=Path, default=BASE/"input")
     parser.add_argument("--output", type=Path, default=BASE/"output")
@@ -878,10 +882,16 @@ def main():
     args=parser.parse_args()
     if args.limit < 0: parser.error("limit must be nonnegative")
     DIAGRAMS=args.diagrams
-    INPUT_DIR=args.input.resolve(); OUTPUT_DIR=args.output.resolve()
-    STATE_DIR=args.work.resolve(); MODELS=args.models.resolve()
-    CLASSIFIER_PATH=MODELS/"figure-classifier"
-    CPU_THREADS=args.threads
+    INPUT_DIR = args.input.resolve()
+    OUTPUT_DIR = args.output.resolve()
+    
+    STATE_DIR = args.work.resolve()
+    MODELS = args.models.resolve()
+    
+    CLASSIFIER_PATH = MODELS / "figure-classifier"
+    OCR_PATH = MODELS / "RapidOcr"
+    
+    CPU_THREADS = args.threads
     if CPU_THREADS < 1: parser.error("threads must be positive")
     if not INPUT_DIR.is_dir(): parser.error("input directory does not exist")
     if OUTPUT_DIR == INPUT_DIR or OUTPUT_DIR.is_relative_to(INPUT_DIR) or INPUT_DIR.is_relative_to(OUTPUT_DIR):
