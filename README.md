@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35617960/README.md)
 # Local Document Converter
 
 CPU-oriented PDF/DOCX to Markdown conversion with local OCR, figure classification and optional diagram extraction. Designed for technical-document knowledge bases, without sending documents to external vision APIs.
