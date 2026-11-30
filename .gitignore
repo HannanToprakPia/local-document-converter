@@ -1,0 +1,36 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local models and binaries
+models/
+llama/
+*.gguf
+*.onnx
+*.safetensors
+
+# Documents and conversion outputs
+input/
+output/
+output_*/
+.work/
+
+# Cache and reports
+cache/
+image_cache*/
+conversion_state*/
+*.log
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
