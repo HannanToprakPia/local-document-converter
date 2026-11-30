@@ -1,0 +1,11 @@
+# Direct dependencies; exact versions from the original Windows venv are unavailable.
+# After a successful smoke test, freeze the complete environment for reproducibility.
+docling
+docling-core
+rapidocr
+onnxruntime
+transformers
+torch
+numpy
+Pillow
+huggingface_hub
